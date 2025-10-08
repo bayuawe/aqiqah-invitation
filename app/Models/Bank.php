@@ -17,6 +17,11 @@ class Bank extends Model
         'slug',
         'image',
     ];
+    
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
 
     public function gifts()
     {

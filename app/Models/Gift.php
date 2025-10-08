@@ -17,6 +17,11 @@ class Gift extends Model
         'account_number',
         'bank_id',
     ];
+    
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
 
     public function bank()
     {
