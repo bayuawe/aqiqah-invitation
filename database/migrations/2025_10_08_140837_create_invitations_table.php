@@ -15,9 +15,12 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('name');
+            $table->string('image')->nullable()->default(null);
             $table->date('event_date');
             $table->time('event_time');
-            $table->string('location');
+            $table->string('location'); // alamat manual
+            $table->text('google_maps_embed')->nullable(); // URL atau iframe embed Google Maps
+            $table->string('song');
             $table->longText('message')->nullable();
             $table->timestamps();
         });
