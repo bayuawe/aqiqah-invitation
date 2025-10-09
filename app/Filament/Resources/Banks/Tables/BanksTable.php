@@ -5,7 +5,7 @@ namespace App\Filament\Resources\Banks\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -19,7 +19,9 @@ class BanksTable
                     ->searchable(),
                 TextColumn::make('slug')
                     ->searchable(),
-                ImageColumn::make('image'),
+                SpatieMediaLibraryImageColumn::make('banks')
+                    ->collection('banks')
+                    ->conversion('preview'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

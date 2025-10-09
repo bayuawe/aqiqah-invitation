@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Banks\Schemas;
 
-use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -16,8 +16,11 @@ class BankForm
                     ->required(),
                 TextInput::make('slug')
                     ->required(),
-                FileUpload::make('image')
-                    ->image(),
+                SpatieMediaLibraryFileUpload::make('banks')
+                    ->collection('banks')
+                    ->image()
+                    ->imageEditor()
+                    ->maxFiles(1)
             ]);
     }
 }
