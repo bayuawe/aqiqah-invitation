@@ -47,20 +47,7 @@ class InvitationsTable
 
                 TextColumn::make('media_count')
                     ->label('Gallery')
-                    ->getStateUsing(fn ($record) => $record->getMedia('gallery')->count().' Foto'),
-
-                TextColumn::make('song')
-                    ->label('Lagu')
-                    ->getStateUsing(function ($record) {
-                        $song = $record->getFirstMedia('song');
-                        if (!$song) return 'Belum ada lagu';
-                        return $song->file_name;
-                    })
-                    ->description(fn ($record) => 
-                        $record->getFirstMedia('song') 
-                            ? 'Size: ' . number_format($record->getFirstMedia('song')->size / 1024, 2) . ' KB' 
-                            : null
-                    ),
+                    ->getStateUsing(fn($record) => $record->getMedia('gallery')->count() . ' Foto'),
 
                 TextColumn::make('created_at')
                     ->label('Dibuat')

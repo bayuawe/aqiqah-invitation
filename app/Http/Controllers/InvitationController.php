@@ -9,11 +9,12 @@ use App\Models\Rsvp;
 
 class InvitationController extends Controller
 {
-    public function index()
+    public function index($guestName = null)
     {
         $invitation = Invitation::latest()->first();
+        $guestName = str_replace('-', ' ', $guestName); // Convert URL format back to readable name
 
-        return view('index', compact('invitation'));
+        return view('index', compact('invitation', 'guestName'));
     }
 
     public function show($id)
@@ -27,11 +28,10 @@ class InvitationController extends Controller
         return view('invitation.show', [
             'invitation' => $invitation,
             'coverImage' => $invitation->getFirstMediaUrl('cover', 'large'),
-            'galleryImages' => $invitation->getMedia('gallery')->map(fn ($media) => [
+            'galleryImages' => $invitation->getMedia('gallery')->map(fn($media) => [
                 'thumbnail' => $media->getUrl('thumbnail'),
                 'full' => $media->getUrl('medium'),
             ]),
-            'song' => $invitation->getFirstMediaUrl('song'),
             'rsvps' => $rsvps,
             'gifts' => $gift,
         ]);
@@ -47,5 +47,38 @@ class InvitationController extends Controller
     public function create()
     {
         return view('invitation.create');
+    }
+
+    public function event($id)
+    {
+        $invitation = Invitation::findOrFail($id);
+
+        return view('invitation.event', compact('invitation'));
+    }
+
+    public function rsvp($id)
+    {
+        $invitation = Invitation::findOrFail($id);
+        $rsvps = Rsvp::orderBy('created_at', 'desc')->get();
+        return view('invitation.rsvp', compact('invitation', 'rsvps'));
+    }
+
+    public function map($id)
+    {
+        $invitation = Invitation::findOrFail($id);
+        return view('invitation.map', compact('invitation'));
+    }
+
+    public function gift($id)
+    {
+        $invitation = Invitation::findOrFail($id);
+        $gifts = Gift::all();
+        return view('invitation.gift', compact('invitation', 'gifts'));
+    }
+
+    public function thank($id)
+    {
+        $invitation = Invitation::findOrFail($id);
+        return view('invitation.thank', compact('invitation'));
     }
 }

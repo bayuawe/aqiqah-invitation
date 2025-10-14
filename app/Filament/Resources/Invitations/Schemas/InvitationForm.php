@@ -41,12 +41,6 @@ class InvitationForm
                     ->required(),
                 Textarea::make('google_maps_embed')
                     ->columnSpanFull(),
-                SpatieMediaLibraryFileUpload::make('song')
-                    ->collection('song')
-                    ->acceptedFileTypes(['audio/mpeg', 'audio/mp3'])
-                    ->maxSize(5120) // 5MB
-                    ->downloadable()
-                    ->required(),
                 Textarea::make('message')
                     ->columnSpanFull(),
                 Textarea::make('thankyou_message')

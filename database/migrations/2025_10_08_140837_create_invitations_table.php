@@ -20,7 +20,6 @@ return new class extends Migration
             $table->time('event_time');
             $table->string('location'); // alamat manual
             $table->text('google_maps_embed')->nullable(); // URL atau iframe embed Google Maps
-            $table->string('song');
             $table->longText('message')->nullable();
             $table->longText('thankyou_message')->nullable();
             $table->timestamps();

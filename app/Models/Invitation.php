@@ -30,20 +30,17 @@ class Invitation extends Model implements HasMedia
     {
         // Collection untuk cover image
         $this->addMediaCollection('cover')
+            ->useDisk('public')
             ->singleFile();
 
         // Collection untuk galeri
-        $this->addMediaCollection('gallery');
-
-        // Collection untuk lagu
-        $this->addMediaCollection('song')
-            ->singleFile()
-            ->acceptsMimeTypes(['audio/mpeg', 'audio/mp3']);
+        $this->addMediaCollection('gallery')
+            ->useDisk('public');
     }
 
     public function registerMediaConversions(?Media $media = null): void
     {
-        if (!$media || $media->mime_type === 'audio/mpeg') {
+        if (!$media) {
             return;
         }
 

@@ -18,9 +18,11 @@ class BankForm
                     ->required(),
                 SpatieMediaLibraryFileUpload::make('banks')
                     ->collection('banks')
-                    ->image()
+                    ->conversion('preview')
                     ->imageEditor()
+                    ->panelLayout('integrated')
                     ->maxFiles(1)
+                    ->label('Logo Bank')
             ]);
     }
 }
