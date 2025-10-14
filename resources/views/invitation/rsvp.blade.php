@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+    @include('components.hanging-decor')
     <div class="w-full max-w-md mx-auto px-4">
         <!-- Title -->
         <div class="text-center pt-16 mb-6 animate-fade-in">

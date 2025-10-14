@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+    @include('components.hanging-decor')
     <div class="min-h-screen bg-gradient-to-br from-pink-400 via-pink-300 to-amber-300 flex flex-col justify-center py-12">
         <div class="w-full max-w-sm mx-auto px-6">
             <!-- Title -->
