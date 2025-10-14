@@ -29,7 +29,9 @@
                 
             </div>
 
-            <h2 class="mt-4 text-xl font-bold animate-fade-down animate-once animate-duration-1000">{{ $invitation->name }}</h2>
+            <p class="mt-4 text-xs animate-fade-down animate-once animate-duration-1000">
+                Anak dari <br> Della Febrianti Surya & Raja Milki Nur Andrian</p>
+            <h2 class="mt-2 text-4xl font-bold animate-fade-down animate-once animate-duration-1000 font-birthstone">{{ $invitation->name }}</h2>
             <p class="mt-1 text-sm animate-fade-down animate-once animate-duration-1000">
                 Kepada Yth. Bapak/Ibu/Saudara/i</p>
             <p class="mt-1 text-lg font-semibold animate-fade-down animate-once animate-duration-1000">
