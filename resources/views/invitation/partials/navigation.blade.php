@@ -1,5 +1,6 @@
-<!-- Navigation -->
-<div class="fixed bottom-0 left-0 right-0 z-50 ">
+<!-- Navigation Bar -->
+@include('components.audio')
+<div class="fixed bottom-0 left-0 right-0 z-40 ">
     <div class="flex justify-center p-2">
         <div class="flex bg-gradient-to-bl from-pink-400 via-pink-300 to-amber-300 rounded-lg p-1 shadow-2xl">
             <nav class="flex gap-x-1">

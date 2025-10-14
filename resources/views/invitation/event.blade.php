@@ -24,7 +24,9 @@
 
             @include('invitation.partials.countdown')
 
+            {{-- Navigasi ke Halaman Lain --}}
             @include('invitation.partials.navigation')
+
         </div>
     @else
         {{-- Konten Fallback jika $invitation tidak ditemukan --}}
