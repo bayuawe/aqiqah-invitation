@@ -22,6 +22,7 @@ return new class extends Migration
             $table->text('google_maps_embed')->nullable(); // URL atau iframe embed Google Maps
             $table->string('song');
             $table->longText('message')->nullable();
+            $table->longText('thankyou_message')->nullable();
             $table->timestamps();
         });
     }

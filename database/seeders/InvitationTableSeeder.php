@@ -22,6 +22,7 @@ class InvitationTableSeeder extends Seeder
             'location' => 'Jl. Melati No. 10, Pekanbaru',
             'google_maps_embed' => '<iframe src="https://www.google.com/maps/embed?pb=..." width="600" height="450" style="border:0;" allowfullscreen loading="lazy"></iframe>',
             'message' => 'Dengan penuh syukur kami mengundang Anda untuk menghadiri acara aqiqah anak kami.',
+            'thankyou_message' => 'Dengan penuh syukur kami mengundang Anda untuk menghadiri acara aqiqah anak kami.',
             'song' => 'lagu.mp3',
         ]);
 

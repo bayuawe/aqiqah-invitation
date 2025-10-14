@@ -23,6 +23,7 @@ class Invitation extends Model implements HasMedia
         'location',
         'google_maps_embed',
         'message',
+        'thankyou_message',
     ];
 
     public function registerMediaCollections(): void

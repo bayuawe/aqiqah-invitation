@@ -49,6 +49,8 @@ class InvitationForm
                     ->required(),
                 Textarea::make('message')
                     ->columnSpanFull(),
+                Textarea::make('thankyou_message')
+                    ->columnSpanFull(),
             ]);
     }
 }
